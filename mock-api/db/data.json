@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "password",
+      "name": "Admin User",
+      "role": "admin",
+      "permissions": ["inventory:read", "inventory:write", "orders:read", "orders:write", "repair:read", "repair:write"]
+    },
+    {
+      "id": "2",
+      "username": "viewer",
+      "password": "password",
+      "name": "Read-Only User",
+      "role": "viewer",
+      "permissions": ["inventory:read", "orders:read", "repair:read"]
+    }
+  ],
+  "inventory": [
+    { "id": "INV-1001", "name": "Galaxy S24 Ultra", "stock": 150, "status": "In Stock", "price": 1299 },
+    { "id": "INV-1002", "name": "Galaxy Tab S9", "stock": 45, "status": "Low Stock", "price": 899 },
+    { "id": "INV-1003", "name": "Samsung Smart Monitor", "stock": 0, "status": "Out of Stock", "price": 299 }
+  ],
+  "orders": [
+    { "id": "ORD-5001", "customer": "Acme Corp", "total": 12990, "status": "Pending", "date": "2026-07-18" },
+    { "id": "ORD-5002", "customer": "Global Tech", "total": 4500, "status": "Shipped", "date": "2026-07-15" }
+  ],
+  "repair": [
+    { "id": "REP-9001", "device": "Galaxy Fold 5", "issue": "Screen replacement", "status": "In Progress" },
+    { "id": "REP-9002", "device": "Galaxy Watch 6", "issue": "Battery drain", "status": "Waiting for Parts" }
+  ],
+  "dashboardStats": {
+    "vm": { "totalItems": 195, "lowStock": 1, "outOfStock": 1 },
+    "oams": { "pendingOrders": 1, "totalRevenue": 17490, "shippedOrders": 1 },
+    "srms": { "activeRepairs": 2, "completedRepairs": 0 }
+  },
+  "menus": {
+    "vm": [
+      { "id": "dashboard", "label": "Dashboard", "path": "/vm/dashboard", "icon": "Dashboard" },
+      { "id": "inventory", "label": "Inventory", "path": "/vm/inventory", "icon": "Inventory" },
+      { "id": "dealer", "label": "Dealer Management", "path": "/vm/dealer", "icon": "Store" }
+    ],
+    "oams": [
+      { "id": "dashboard", "label": "Dashboard", "path": "/oams/dashboard", "icon": "Dashboard" },
+      { "id": "orders", "label": "Orders", "path": "/oams/orders", "icon": "ShoppingCart" },
+      { "id": "approval", "label": "Approvals", "path": "/oams/approval", "icon": "CheckCircle" }
+    ],
+    "srms": [
+      { "id": "dashboard", "label": "Dashboard", "path": "/srms/dashboard", "icon": "Dashboard" },
+      { "id": "repair", "label": "Repairs", "path": "/srms/repair", "icon": "Build" },
+      { "id": "service", "label": "Service Requests", "path": "/srms/service", "icon": "SupportAgent" }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+// =============================================================================
+// Samsung RMS Admin Portal — SCSS Mixins
+// =============================================================================
+
+@use './variables' as *;
+
+// ---------------------------------------------------------------------------
+// Flexbox
+// ---------------------------------------------------------------------------
+@mixin flex($direction: row, $align: center, $justify: flex-start, $gap: null) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  @if $gap { gap: $gap; }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+@mixin text($size: $font-size-base, $weight: $font-weight-regular, $color: null) {
+  font-size: $size;
+  font-weight: $weight;
+  @if $color { color: $color; }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// Cards / Glassmorphism
+// ---------------------------------------------------------------------------
+@mixin glass-card($blur: 12px, $opacity: 0.08) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-xl;
+}
+
+@mixin dark-card {
+  background: $gray-800;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: $radius-xl;
+  box-shadow: $shadow-lg;
+}
+
+// ---------------------------------------------------------------------------
+// Interactive States
+// ---------------------------------------------------------------------------
+@mixin interactive-hover($bg: rgba(255, 255, 255, 0.05)) {
+  transition: background-color $transition-fast, color $transition-fast;
+  &:hover {
+    background-color: $bg;
+  }
+}
+
+@mixin button-reset {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbar
+// ---------------------------------------------------------------------------
+@mixin custom-scrollbar($width: 4px) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $gray-600;
+    border-radius: $radius-full;
+    &:hover {
+      background: $gray-500;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Animations
+// ---------------------------------------------------------------------------
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration ease forwards;
+}
+
+@mixin slide-in-left($duration: $transition-base) {
+  animation: slideInLeft $duration ease forwards;
+}
+
+// ---------------------------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------------------------
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+);
+
+@mixin responsive($bp) {
+  $value: map-get($breakpoints, $bp);
+  @media (max-width: $value) {
+    @content;
+  }
+}
+
+@mixin responsive-min($bp) {
+  $value: map-get($breakpoints, $bp);
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Permission-hidden elements
+// ---------------------------------------------------------------------------
+@mixin permission-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

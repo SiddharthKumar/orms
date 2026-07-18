@@ -1,0 +1,81 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.profile {
+  @include flex(column, stretch, flex-start, $space-6);
+  max-width: 800px;
+  animation: fadeIn $transition-base;
+}
+
+.pageTitle {
+  @include text($font-size-2xl, $font-weight-bold, $gray-100);
+}
+
+.profileCard {
+  @include dark-card;
+  padding: $space-8;
+  @include flex(column, stretch, flex-start, $space-8);
+}
+
+.avatarSection {
+  @include flex(row, center, flex-start, $space-6);
+}
+
+.avatar {
+  @include flex-center;
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $samsung-blue, $samsung-cyan-muted);
+  color: $white;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.userInfo {
+  @include flex(column, flex-start, center, $space-1);
+}
+
+.userName {
+  @include text($font-size-xl, $font-weight-semibold, $gray-100);
+}
+
+.userEmail {
+  @include text($font-size-sm, $font-weight-regular, $gray-400);
+}
+
+.userRole {
+  @include text($font-size-xs, $font-weight-medium, $samsung-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+
+  @include responsive('sm') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailItem {
+  @include flex(column, flex-start, center, $space-1);
+  padding: $space-4;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.detailLabel {
+  @include text($font-size-xs, $font-weight-medium, $gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detailValue {
+  @include text($font-size-sm, $font-weight-medium, $gray-200);
+}

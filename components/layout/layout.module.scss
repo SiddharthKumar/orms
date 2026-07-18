@@ -1,0 +1,364 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// =============================================================================
+// AppShell
+// =============================================================================
+.appShell {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  grid-template-rows: 1fr;
+  min-height: 100vh;
+  transition: grid-template-columns $transition-base;
+
+  &.appShellCollapsed {
+    grid-template-columns: $sidebar-collapsed-width 1fr;
+  }
+}
+
+.appMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.appContent {
+  flex: 1;
+  padding: $space-6;
+  overflow-y: auto;
+  @include custom-scrollbar;
+
+  @include responsive('md') {
+    padding: $space-4;
+  }
+}
+
+// =============================================================================
+// Sidebar
+// =============================================================================
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: $sidebar-width;
+  background: $gray-900;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  z-index: $z-sidebar;
+  transition: width $transition-base;
+  overflow: hidden;
+
+  &.sidebarCollapsed {
+    width: $sidebar-collapsed-width;
+
+    .brandText,
+    .navLabel {
+      display: none;
+    }
+  }
+}
+
+// Brand
+.sidebarBrand {
+  @include flex(row, center, flex-start, $space-3);
+  padding: $space-5 $space-4;
+  min-height: $header-height;
+  flex-shrink: 0;
+}
+
+.brandLogo {
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.brandText {
+  @include flex(column, flex-start, center);
+  gap: 2px;
+  overflow: hidden;
+}
+
+.brandName {
+  @include text($font-size-sm, $font-weight-bold, $white);
+  @include truncate;
+  letter-spacing: 0.02em;
+}
+
+.brandTenant {
+  @include text($font-size-xs, $font-weight-medium, $samsung-cyan);
+  @include truncate;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// Divider
+.sidebarDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 0 $space-4;
+  flex-shrink: 0;
+}
+
+// Navigation
+.sidebarNav {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-4 $space-2;
+  @include custom-scrollbar;
+}
+
+.navLoading {
+  @include flex-center;
+  padding: $space-8;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.navItem {
+  @include flex(row, center, flex-start, $space-3);
+  position: relative;
+  padding: $space-3 $space-3;
+  border-radius: $radius-lg;
+  color: $gray-400;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $gray-100;
+  }
+
+  &.navItemActive {
+    background: rgba($samsung-blue, 0.15);
+    color: $white;
+    font-weight: $font-weight-semibold;
+
+    .navIcon {
+      color: $samsung-cyan;
+    }
+  }
+}
+
+.navIcon {
+  width: 20px;
+  height: 20px;
+  @include flex-center;
+  flex-shrink: 0;
+  font-size: $font-size-base;
+  transition: color $transition-fast;
+}
+
+.navLabel {
+  @include truncate;
+  flex: 1;
+}
+
+.navActiveDot {
+  position: absolute;
+  right: $space-3;
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background: $samsung-cyan;
+  box-shadow: 0 0 8px $samsung-cyan;
+}
+
+// Collapse toggle
+.collapseToggle {
+  @include button-reset;
+  @include flex-center;
+  height: 48px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: $gray-500;
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+  transition: color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    color: $gray-200;
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+// =============================================================================
+// Header
+// =============================================================================
+.header {
+  position: sticky;
+  top: 0;
+  height: $header-height;
+  background: rgba($gray-900, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  @include flex(row, center, space-between);
+  padding: 0 $space-6;
+  z-index: $z-header;
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  @include flex(row, center, flex-start, $space-4);
+}
+
+.headerRight {
+  @include flex(row, center, flex-end, $space-3);
+}
+
+.tenantBadge {
+  background: rgba($samsung-blue, 0.2);
+  border: 1px solid rgba($samsung-blue, 0.4);
+  border-radius: $radius-full;
+  padding: $space-1 $space-3;
+}
+
+.tenantBadgeText {
+  @include text($font-size-xs, $font-weight-semibold, $samsung-cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headerIconBtn {
+  @include button-reset;
+  @include flex-center;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  color: $gray-400;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: $gray-100;
+  }
+}
+
+.bellIcon {
+  font-size: $font-size-base;
+}
+
+.notifBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: $color-error;
+  color: $white;
+  font-size: 9px;
+  font-weight: $font-weight-bold;
+  min-width: 16px;
+  height: 16px;
+  border-radius: $radius-full;
+  @include flex-center;
+  padding: 0 4px;
+  border: 2px solid $gray-900;
+}
+
+// User menu
+.userMenu {
+  position: relative;
+
+  &:hover .userDropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.userAvatar {
+  @include button-reset;
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $samsung-blue, $samsung-cyan-muted);
+  color: $white;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.05em;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 3px rgba($samsung-blue, 0.3);
+  }
+}
+
+.userDropdown {
+  position: absolute;
+  top: calc(100% + $space-2);
+  right: 0;
+  min-width: 200px;
+  background: $gray-800;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity $transition-fast,
+    visibility $transition-fast,
+    transform $transition-fast;
+  z-index: $z-modal;
+  overflow: hidden;
+}
+
+.userDropdownInfo {
+  @include flex(column, flex-start, center);
+  gap: 2px;
+  padding: $space-4;
+}
+
+.userName {
+  @include text($font-size-sm, $font-weight-semibold, $gray-100);
+  @include truncate;
+}
+
+.userEmail {
+  @include text($font-size-xs, $font-weight-regular, $gray-500);
+  @include truncate;
+}
+
+.userDropdownDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.userDropdownItem {
+  @include button-reset;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  color: $gray-300;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $white;
+  }
+}
+
+.userDropdownLogout {
+  color: $color-error;
+
+  &:hover {
+    background: rgba($color-error, 0.1);
+    color: $color-error;
+  }
+}

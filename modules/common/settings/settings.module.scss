@@ -1,0 +1,84 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.settings {
+  @include flex(column, stretch, flex-start, $space-6);
+  max-width: 720px;
+  animation: fadeIn $transition-base;
+}
+
+.pageTitle {
+  @include text($font-size-2xl, $font-weight-bold, $gray-100);
+}
+
+.settingsCard {
+  @include dark-card;
+  padding: $space-6;
+  @include flex(column, stretch, flex-start, $space-5);
+}
+
+.sectionTitle {
+  @include text($font-size-base, $font-weight-semibold, $gray-200);
+  padding-bottom: $space-4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.settingRow {
+  @include flex(row, center, space-between, $space-4);
+  flex-wrap: wrap;
+}
+
+.settingLabel {
+  @include text($font-size-sm, $font-weight-medium, $gray-200);
+}
+
+.settingDesc {
+  @include text($font-size-xs, $font-weight-regular, $gray-600);
+  margin-top: $space-1;
+}
+
+.themeToggle {
+  @include button-reset;
+  @include flex(row, center, center, $space-2);
+  padding: $space-2 $space-4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-full;
+  color: $gray-200;
+  font-size: $font-size-sm;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.themeIcon {
+  font-size: $font-size-base;
+}
+
+.themeLabel {
+  font-weight: $font-weight-medium;
+}
+
+.infoGrid {
+  @include flex(column, stretch, flex-start, $space-3);
+}
+
+.infoItem {
+  @include flex(row, center, space-between);
+  padding: $space-3 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.infoLabel {
+  @include text($font-size-sm, $font-weight-medium, $gray-500);
+}
+
+.infoValue {
+  @include text($font-size-sm, $font-weight-regular, $gray-200);
+}

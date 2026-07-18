@@ -1,0 +1,171 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.dashboard {
+  @include flex(column, stretch, flex-start, $space-8);
+  max-width: $content-max-width;
+  animation: fadeIn $transition-base;
+}
+
+// Hero
+.dashboardHero {
+  @include flex(row, flex-end, space-between);
+  flex-wrap: wrap;
+  gap: $space-4;
+
+  @include responsive('md') {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.dashboardGreeting {
+  @include text($font-size-3xl, $font-weight-bold, $gray-100);
+  letter-spacing: -0.02em;
+  line-height: $line-height-tight;
+}
+
+.dashboardSubtitle {
+  @include text($font-size-base, $font-weight-regular, $gray-400);
+  margin-top: $space-1;
+}
+
+.dashboardDate {
+  text-align: right;
+}
+
+.dateText {
+  @include text($font-size-sm, $font-weight-medium, $gray-500);
+}
+
+// Stats Grid
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-4;
+
+  @include responsive('xl') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include responsive('sm') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  @include dark-card;
+  @include flex(row, center, flex-start, $space-4);
+  padding: $space-5;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-xl;
+  }
+}
+
+.statCardSkeleton {
+  @include dark-card;
+  height: 96px;
+  background: linear-gradient(90deg, $gray-800 25%, $gray-700 50%, $gray-800 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.statIcon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-lg;
+  font-size: $font-size-xl;
+  flex-shrink: 0;
+}
+
+.statBody {
+  @include flex(column, flex-start, center, $space-1);
+  min-width: 0;
+}
+
+.statLabel {
+  @include text($font-size-xs, $font-weight-medium, $gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.statValue {
+  @include text($font-size-2xl, $font-weight-bold, $gray-100);
+  letter-spacing: -0.02em;
+}
+
+.statTrend {
+  @include text($font-size-xs, $font-weight-semibold);
+}
+
+.trendUp { color: $color-success; }
+.trendDown { color: $color-error; }
+
+// Activity
+.activitySection {
+  @include dark-card;
+  padding: $space-6;
+}
+
+.sectionTitle {
+  @include text($font-size-lg, $font-weight-semibold, $gray-100);
+  margin-bottom: $space-5;
+}
+
+.activityList {
+  list-style: none;
+  @include flex(column, stretch, flex-start, 0);
+}
+
+.activityItem {
+  @include flex(row, flex-start, flex-start, $space-4);
+  padding: $space-4 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.activityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+  background: $samsung-blue;
+  flex-shrink: 0;
+  margin-top: 6px;
+  box-shadow: 0 0 6px rgba($samsung-blue, 0.6);
+}
+
+.activityContent {
+  @include flex(column, flex-start, center, $space-1);
+  min-width: 0;
+}
+
+.activityMsg {
+  @include text($font-size-sm, $font-weight-medium, $gray-200);
+}
+
+.activityTime {
+  @include text($font-size-xs, $font-weight-regular, $gray-600);
+}
+
+// Empty state
+.emptyState {
+  @include flex(column, center, center, $space-3);
+  padding: $space-12;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.emptyText {
+  @include text($font-size-sm, $font-weight-regular, $gray-600);
+}

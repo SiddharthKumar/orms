@@ -1,0 +1,252 @@
+@use 'sass:color';
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// =============================================================================
+// Login Page
+// =============================================================================
+.loginPage {
+  min-height: 100vh;
+  @include flex-center;
+  position: relative;
+  background: $gray-950;
+  overflow: hidden;
+}
+
+// Decorative background
+.bgDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bgOrb1 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  left: -200px;
+  background: radial-gradient(circle, rgba($samsung-blue, 0.25) 0%, transparent 70%);
+  border-radius: $radius-full;
+}
+
+.bgOrb2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  bottom: -100px;
+  right: -100px;
+  background: radial-gradient(circle, rgba($samsung-cyan, 0.15) 0%, transparent 70%);
+  border-radius: $radius-full;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+// Container
+.loginContainer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: $space-6;
+  @include flex(column, center, center, $space-6);
+  animation: fadeIn $transition-slow;
+}
+
+// Brand
+.loginBrand {
+  @include flex(column, center, center, $space-3);
+  text-align: center;
+}
+
+.loginLogo {
+  border-radius: $radius-xl;
+  box-shadow: $shadow-glow;
+}
+
+.loginBrandText {
+  @include flex(column, center, center, $space-1);
+}
+
+.loginTitle {
+  @include text($font-size-2xl, $font-weight-bold, $white);
+  letter-spacing: -0.02em;
+}
+
+.loginSubtitle {
+  @include text($font-size-sm, $font-weight-medium, $samsung-cyan);
+}
+
+// Card
+.loginCard {
+  @include glass-card(16px, 0.06);
+  background: rgba($gray-800, 0.8);
+  width: 100%;
+  padding: $space-8;
+  box-shadow: $shadow-xl;
+}
+
+.loginCardHeader {
+  @include flex(column, flex-start, center, $space-2);
+  margin-bottom: $space-6;
+}
+
+.loginCardTitle {
+  @include text($font-size-xl, $font-weight-semibold, $gray-100);
+}
+
+.loginCardDesc {
+  @include text($font-size-sm, $font-weight-regular, $gray-400);
+  line-height: $line-height-relaxed;
+}
+
+// Form
+.loginForm {
+  @include flex(column, stretch, center, $space-4);
+}
+
+.loginError {
+  @include flex(row, center, flex-start, $space-2);
+  background: rgba($color-error, 0.12);
+  border: 1px solid rgba($color-error, 0.3);
+  border-radius: $radius-md;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  color: color.adjust($color-error, $lightness: 15%);
+  animation: fadeIn $transition-fast;
+}
+
+.formField {
+  @include flex(column, flex-start, center, $space-2);
+}
+
+.formLabel {
+  @include text($font-size-sm, $font-weight-medium, $gray-300);
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+  @include flex(row, center, flex-start);
+}
+
+.inputIcon {
+  position: absolute;
+  left: $space-3;
+  font-size: $font-size-base;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.formInput {
+  width: 100%;
+  padding: $space-3 $space-3 $space-3 $space-10;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-md;
+  color: $gray-100;
+  font-size: $font-size-sm;
+  font-family: $font-sans;
+  transition: border-color $transition-fast, background-color $transition-fast;
+  outline: none;
+
+  &::placeholder {
+    color: $gray-600;
+  }
+
+  &:focus {
+    border-color: $samsung-blue;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba($samsung-blue, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.passwordToggle {
+  @include button-reset;
+  position: absolute;
+  right: $space-3;
+  font-size: $font-size-sm;
+  opacity: 0.5;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Submit button
+.loginBtn {
+  @include button-reset;
+  width: 100%;
+  padding: $space-3;
+  background: linear-gradient(135deg, $samsung-blue, $samsung-blue-light);
+  color: $white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-md;
+  transition: opacity $transition-fast, box-shadow $transition-fast, transform $transition-fast;
+  margin-top: $space-2;
+
+  &:hover:not(:disabled) {
+    box-shadow: $shadow-glow;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.loginBtnLoading {
+  @include flex(row, center, center, $space-2);
+}
+
+.btnSpinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: $white;
+  border-radius: $radius-full;
+  animation: spin 0.7s linear infinite;
+}
+
+// Footer
+.loginFooter {
+  margin-top: $space-4;
+  text-align: center;
+}
+
+.loginFooterText {
+  @include text($font-size-xs, $font-weight-regular, $gray-600);
+}
+
+.loginTenantTag {
+  color: $samsung-cyan;
+  font-weight: $font-weight-semibold;
+}
+
+// Copyright
+.copyright {
+  @include text($font-size-xs, $font-weight-regular, $gray-700);
+  text-align: center;
+}

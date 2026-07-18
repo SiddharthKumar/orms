@@ -1,0 +1,123 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.dealer {
+  @include flex(column, stretch, flex-start, $space-6);
+  animation: fadeIn $transition-base;
+}
+
+.pageHeader {
+  @include flex(row, flex-end, space-between, $space-4);
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  @include text($font-size-2xl, $font-weight-bold, $gray-100);
+}
+
+.pageSubtitle {
+  @include text($font-size-sm, $font-weight-regular, $gray-500);
+  margin-top: $space-1;
+}
+
+.addBtn {
+  @include button-reset;
+  background: linear-gradient(135deg, $samsung-blue, $samsung-blue-light);
+  color: $white;
+  padding: $space-2 $space-5;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  transition: box-shadow $transition-fast, transform $transition-fast;
+
+  &:hover {
+    box-shadow: $shadow-glow;
+    transform: translateY(-1px);
+  }
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+
+  @include responsive('lg') { grid-template-columns: repeat(2, 1fr); }
+  @include responsive('sm') { grid-template-columns: 1fr; }
+}
+
+.dealerCard {
+  @include dark-card;
+  @include flex(row, center, flex-start, $space-4);
+  padding: $space-5;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-xl;
+  }
+}
+
+.cardSkeleton {
+  @include dark-card;
+  height: 88px;
+  background: linear-gradient(90deg, $gray-800 25%, $gray-700 50%, $gray-800 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dealerAvatar {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-lg;
+  background: rgba($samsung-blue, 0.2);
+  color: $samsung-cyan;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.dealerInfo {
+  @include flex(column, flex-start, center, $space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.dealerName {
+  @include text($font-size-sm, $font-weight-semibold, $gray-100);
+  @include truncate;
+}
+
+.dealerCode {
+  @include text($font-size-xs, $font-weight-regular, $samsung-cyan);
+  font-family: $font-mono;
+}
+
+.dealerLocation {
+  @include text($font-size-xs, $font-weight-regular, $gray-600);
+}
+
+.dealerActions {
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  @include button-reset;
+  color: $samsung-cyan;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  padding: $space-1 $space-2;
+  border-radius: $radius-sm;
+  transition: background-color $transition-fast;
+
+  &:hover { background: rgba($samsung-cyan, 0.1); }
+}
+
+.emptyState {
+  @include flex(column, center, center, $space-3);
+  padding: $space-16;
+  text-align: center;
+}
+
+.emptyIcon { font-size: 3rem; opacity: 0.3; }
+.emptyText { @include text($font-size-sm, $font-weight-regular, $gray-600); }

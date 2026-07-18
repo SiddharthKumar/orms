@@ -1,0 +1,120 @@
+// =============================================================================
+// Samsung RMS Admin Portal — Design Tokens
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Color Palette — Samsung Brand Colors
+// ---------------------------------------------------------------------------
+$samsung-blue:        #1428A0;
+$samsung-blue-light:  #1E3BCC;
+$samsung-blue-dark:   #0D1B6E;
+$samsung-cyan:        #00B4D8;
+$samsung-cyan-muted:  #0096C7;
+
+// Neutral Scale
+$gray-950:            #070B14;
+$gray-900:            #0F1629;
+$gray-850:            #131A2E;
+$gray-800:            #1A2340;
+$gray-700:            #243055;
+$gray-600:            #2E3D6A;
+$gray-500:            #4A5A88;
+$gray-400:            #6B7BA4;
+$gray-300:            #8E9DBF;
+$gray-200:            #B8C3DB;
+$gray-100:            #DCE2F0;
+$gray-50:             #EEF1F8;
+$white:               #FFFFFF;
+
+// Semantic Colors
+$color-success:       #22C55E;
+$color-success-muted: #15803D;
+$color-warning:       #F59E0B;
+$color-warning-muted: #B45309;
+$color-error:         #EF4444;
+$color-error-muted:   #B91C1C;
+$color-info:          #3B82F6;
+$color-info-muted:    #1D4ED8;
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+$font-sans:           'Inter', 'Geist', system-ui, sans-serif;
+$font-mono:           'Geist Mono', 'JetBrains Mono', monospace;
+
+$font-size-xs:        0.75rem;   // 12px
+$font-size-sm:        0.875rem;  // 14px
+$font-size-base:      1rem;      // 16px
+$font-size-lg:        1.125rem;  // 18px
+$font-size-xl:        1.25rem;   // 20px
+$font-size-2xl:       1.5rem;    // 24px
+$font-size-3xl:       1.875rem;  // 30px
+$font-size-4xl:       2.25rem;   // 36px
+
+$font-weight-regular: 400;
+$font-weight-medium:  500;
+$font-weight-semibold: 600;
+$font-weight-bold:    700;
+
+$line-height-tight:   1.25;
+$line-height-normal:  1.5;
+$line-height-relaxed: 1.75;
+
+// ---------------------------------------------------------------------------
+// Spacing Scale
+// ---------------------------------------------------------------------------
+$space-1:   0.25rem;
+$space-2:   0.5rem;
+$space-3:   0.75rem;
+$space-4:   1rem;
+$space-5:   1.25rem;
+$space-6:   1.5rem;
+$space-8:   2rem;
+$space-10:  2.5rem;
+$space-12:  3rem;
+$space-16:  4rem;
+$space-20:  5rem;
+$space-24:  6rem;
+
+// ---------------------------------------------------------------------------
+// Border Radius
+// ---------------------------------------------------------------------------
+$radius-sm:   0.25rem;
+$radius-md:   0.5rem;
+$radius-lg:   0.75rem;
+$radius-xl:   1rem;
+$radius-2xl:  1.5rem;
+$radius-full: 9999px;
+
+// ---------------------------------------------------------------------------
+// Shadows (for dark theme glass cards)
+// ---------------------------------------------------------------------------
+$shadow-sm:   0 1px 2px 0 rgba(0, 0, 0, 0.5);
+$shadow-md:   0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+$shadow-lg:   0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+$shadow-xl:   0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+$shadow-glow: 0 0 20px rgba(20, 40, 160, 0.4);
+
+// ---------------------------------------------------------------------------
+// Transitions
+// ---------------------------------------------------------------------------
+$transition-fast:   150ms ease;
+$transition-base:   250ms ease;
+$transition-slow:   400ms ease;
+
+// ---------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------
+$sidebar-width:           260px;
+$sidebar-collapsed-width: 72px;
+$header-height:           64px;
+$content-max-width:       1440px;
+
+// ---------------------------------------------------------------------------
+// Z-Index Scale
+// ---------------------------------------------------------------------------
+$z-sidebar:   100;
+$z-header:    200;
+$z-modal:     300;
+$z-toast:     400;
+$z-tooltip:   500;

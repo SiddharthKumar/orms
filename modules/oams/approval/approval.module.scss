@@ -1,0 +1,58 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.approval { @include flex(column, stretch, flex-start, $space-6); animation: fadeIn $transition-base; }
+.pageHeader { @include flex(row, flex-end, space-between, $space-4); flex-wrap: wrap; }
+.pageTitle { @include text($font-size-2xl, $font-weight-bold, $gray-100); }
+.pageSubtitle { @include text($font-size-sm, $font-weight-regular, $gray-500); margin-top: $space-1; }
+.pendingCount { color: $color-warning; }
+
+.approvalList { @include flex(column, stretch, flex-start, $space-4); }
+
+.approvalCard {
+  @include dark-card;
+  padding: $space-5;
+  @include flex(column, stretch, flex-start, $space-3);
+  transition: box-shadow $transition-fast;
+  &:hover { box-shadow: $shadow-xl; }
+}
+
+.cardSkeleton {
+  @include dark-card; height: 140px;
+  background: linear-gradient(90deg, $gray-800 25%, $gray-700 50%, $gray-800 75%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite;
+}
+
+.approvalMeta { @include flex(row, center, space-between); }
+.approvalType {
+  display: inline-block; padding: 2px $space-2; border-radius: $radius-full;
+  background: rgba($samsung-blue, 0.2); color: $samsung-cyan;
+  font-size: $font-size-xs; font-weight: $font-weight-semibold; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.approvalDate { @include text($font-size-xs, $font-weight-regular, $gray-600); }
+.approvalTitle { @include text($font-size-base, $font-weight-semibold, $gray-100); }
+.approvalRequester { @include text($font-size-sm, $font-weight-regular, $gray-500); strong { color: $gray-300; } }
+
+.approvalActions { @include flex(row, center, flex-start, $space-3); }
+
+.approveBtn {
+  @include button-reset;
+  background: rgba($color-success, 0.15); color: $color-success;
+  border: 1px solid rgba($color-success, 0.3); padding: $space-2 $space-4;
+  border-radius: $radius-md; font-size: $font-size-sm; font-weight: $font-weight-semibold;
+  transition: background-color $transition-fast;
+  &:hover { background: rgba($color-success, 0.25); }
+}
+
+.rejectBtn {
+  @include button-reset;
+  background: rgba($color-error, 0.12); color: $color-error;
+  border: 1px solid rgba($color-error, 0.3); padding: $space-2 $space-4;
+  border-radius: $radius-md; font-size: $font-size-sm; font-weight: $font-weight-semibold;
+  transition: background-color $transition-fast;
+  &:hover { background: rgba($color-error, 0.2); }
+}
+
+.emptyState { @include flex(column, center, center, $space-3); padding: $space-16; text-align: center; }
+.emptyIcon { font-size: 3rem; opacity: 0.4; }
+.emptyText { @include text($font-size-sm, $font-weight-regular, $gray-600); }
