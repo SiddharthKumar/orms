@@ -3,7 +3,7 @@
     {
       "id": "1",
       "username": "admin",
-      "password": "password",
+      "password": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
       "name": "Admin User",
       "role": "admin",
       "permissions": ["inventory:read", "inventory:write", "orders:read", "orders:write", "repair:read", "repair:write"]
@@ -11,7 +11,7 @@
     {
       "id": "2",
       "username": "viewer",
-      "password": "password",
+      "password": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
       "name": "Read-Only User",
       "role": "viewer",
       "permissions": ["inventory:read", "orders:read", "repair:read"]

@@ -7,25 +7,30 @@
 
 import apiClient from '@/core/api/ApiManager';
 import { getTenantSource } from '@/config/tenants';
+import { API_PATHS } from '@/core/api/ApiPaths';
 
 const AuthService = {
-  /**
-   * Login with username/password for a given tenant.
-   *
-   * POST /login
-   * Body: { username, password, source }
-   *
-   * Backend response:
-   *   { accessToken: string, user: Object, permissions: string[] }
-   * Refresh token is set as an HttpOnly cookie by the backend.
-   *
-   * @param {string} tenant - Lowercase tenant id
-   * @param {{ username: string, password: string }} credentials
-   * @returns {Promise<{ accessToken: string, user: Object, permissions: string[] }>}
-   */
+  async getAppToken(tenant, credentials) {
+    const source = getTenantSource(tenant);
+    const response = await apiClient.post(API_PATHS.APP_TOKEN, {
+      ...credentials,
+      source,
+    });
+    return response.data;
+  },
+
+  async registerUser(tenant, payload) {
+    const source = getTenantSource(tenant);
+    const response = await apiClient.post(API_PATHS.REGISTER, {
+      ...payload,
+      source,
+    });
+    return response.data;
+  },
+
   async login(tenant, { username, password }) {
     const source = getTenantSource(tenant);
-    const response = await apiClient.post('/login', {
+    const response = await apiClient.post(API_PATHS.LOGIN, {
       username,
       password,
       source,
@@ -33,31 +38,13 @@ const AuthService = {
     return response.data;
   },
 
-  /**
-   * Request a new access token using the HttpOnly refresh token cookie.
-   * The browser automatically sends the cookie for the correct tenant.
-   *
-   * POST /refresh
-   * Body: { tenant }
-   *
-   * @param {string} tenant
-   * @returns {Promise<string>} New access token
-   */
   async refresh(tenant) {
-    const response = await apiClient.post('/refresh', { tenant });
+    const response = await apiClient.post(API_PATHS.REFRESH, { tenant });
     return response.data.accessToken;
   },
 
-  /**
-   * Logout — instructs the backend to clear the HttpOnly refresh token cookie.
-   *
-   * POST /logout
-   *
-   * @param {string} tenant
-   * @returns {Promise<void>}
-   */
   async logout(tenant) {
-    await apiClient.post('/logout', { tenant });
+    await apiClient.post(API_PATHS.LOGOUT, { tenant });
   },
 };
 

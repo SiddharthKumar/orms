@@ -2,22 +2,23 @@
  * repairService — Repair management APIs (SRMS tenant).
  */
 import apiClient from '@/core/api/ApiManager';
+import { API_PATHS } from '@/core/api/ApiPaths';
 
 const RepairService = {
   async getRepairs(params = {}) {
-    const response = await apiClient.get('/repairs', { params });
+    const response = await apiClient.get(API_PATHS.REPAIRS, { params });
     return response.data;
   },
-  async getRepair(id) {
-    const response = await apiClient.get(`/repairs/${id}`);
+  async getRepairById(id) {
+    const response = await apiClient.get(API_PATHS.REPAIRS_BY_ID(id));
     return response.data;
   },
   async createRepair(data) {
-    const response = await apiClient.post('/repairs', data);
+    const response = await apiClient.post(API_PATHS.REPAIRS, data);
     return response.data;
   },
-  async updateRepairStatus(id, status, notes) {
-    const response = await apiClient.patch(`/repairs/${id}/status`, { status, notes });
+  async updateStatus(id, status, notes) {
+    const response = await apiClient.patch(API_PATHS.REPAIRS_STATUS(id), { status, notes });
     return response.data;
   },
 };

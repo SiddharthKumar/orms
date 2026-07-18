@@ -2,28 +2,29 @@
  * serviceService — Service center APIs (SRMS tenant).
  */
 import apiClient from '@/core/api/ApiManager';
+import { API_PATHS } from '@/core/api/ApiPaths';
 
-const ServiceService = {
+const ServiceRequestService = {
   async getServiceRequests(params = {}) {
-    const response = await apiClient.get('/service-requests', { params });
+    const response = await apiClient.get(API_PATHS.SERVICE_REQUESTS, { params });
     return response.data;
   },
-  async getServiceRequest(id) {
-    const response = await apiClient.get(`/service-requests/${id}`);
+  async getServiceRequestById(id) {
+    const response = await apiClient.get(API_PATHS.SERVICE_REQUESTS_BY_ID(id));
     return response.data;
   },
   async createServiceRequest(data) {
-    const response = await apiClient.post('/service-requests', data);
+    const response = await apiClient.post(API_PATHS.SERVICE_REQUESTS, data);
     return response.data;
   },
   async updateServiceRequest(id, data) {
-    const response = await apiClient.put(`/service-requests/${id}`, data);
+    const response = await apiClient.put(API_PATHS.SERVICE_REQUESTS_BY_ID(id), data);
     return response.data;
   },
   async closeServiceRequest(id, resolution) {
-    const response = await apiClient.post(`/service-requests/${id}/close`, { resolution });
+    const response = await apiClient.post(API_PATHS.SERVICE_REQUESTS_CLOSE(id), { resolution });
     return response.data;
   },
 };
 
-export default ServiceService;
+export default ServiceRequestService;

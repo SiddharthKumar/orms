@@ -3,18 +3,18 @@
  */
 
 import apiClient from '@/core/api/ApiManager';
+import { API_PATHS } from '@/core/api/ApiPaths';
 
 const MenuService = {
   /**
-   * Fetches the menu configuration for the current user and tenant.
-   * Menu items include labels, icons, paths, and optional permission checks.
-   *
-   * GET /menu
-   *
-   * @returns {Promise<Array>} Menu items array
+   * Fetch menu structure. 
+   * Note: The interceptor automatically injects the correct tenant context 
+   * into the request, so the backend returns the menu specific to the active tenant.
+   * 
+   * @returns {Promise<Array>} Array of menu items
    */
   async getMenu() {
-    const response = await apiClient.get('/menu');
+    const response = await apiClient.get(API_PATHS.MENU);
     return response.data;
   },
 };

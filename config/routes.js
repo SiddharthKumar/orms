@@ -7,9 +7,9 @@ import { TENANTS } from './tenants';
 
 /** Routes accessible without authentication */
 export const PUBLIC_ROUTES = {
-  [TENANTS.VM]: ['/vm/login'],
-  [TENANTS.OAMS]: ['/oams/login'],
-  [TENANTS.SRMS]: ['/srms/login'],
+  [TENANTS.VM]: ['/vm/login', '/vm/signup'],
+  [TENANTS.OAMS]: ['/oams/login', '/oams/signup'],
+  [TENANTS.SRMS]: ['/srms/login', '/srms/signup'],
 };
 
 /** Default redirect after login per tenant */

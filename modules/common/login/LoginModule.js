@@ -4,13 +4,16 @@
  * LoginModule — common login page for all tenants.
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { useTenant } from '@/hooks/useTenant';
 import { useMenu } from '@/hooks/useMenu';
 import { POST_LOGIN_REDIRECT } from '@/config/routes';
 import { TENANT_CONFIG } from '@/config/tenants';
+import AuthService from '@/services/authService';
+import { sha256 } from '@/core/utils/crypto';
 import styles from './login.module.scss';
 
 export default function LoginModule() {
@@ -22,6 +25,31 @@ export default function LoginModule() {
 
   const [form, setForm] = useState({ username: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
+  const [saltkey, setSaltkey] = useState(null);
+  const [appTokenLoading, setAppTokenLoading] = useState(true);
+
+  // Fetch App Token & Saltkey on mount
+  useEffect(() => {
+    let mounted = true;
+    const fetchSalt = async () => {
+      try {
+        const credentials = {
+          username: `${tenant?.toUpperCase()}_User`,
+          password: `${tenant?.toLowerCase()}_password`,
+        };
+        const data = await AuthService.getAppToken(tenant, credentials);
+        if (mounted) {
+          setSaltkey(data.saltkey);
+        }
+      } catch (err) {
+        console.error('Failed to get App Token:', err);
+      } finally {
+        if (mounted) setAppTokenLoading(false);
+      }
+    };
+    if (tenant) fetchSalt();
+    return () => { mounted = false; };
+  }, [tenant]);
 
   const handleChange = (e) => {
     clearError();
@@ -30,10 +58,15 @@ export default function LoginModule() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.username.trim() || !form.password.trim()) return;
+    if (!form.username.trim() || !form.password.trim() || !saltkey) return;
 
     try {
-      await login({ username: form.username, password: form.password });
+      // Step 1: Hash the password
+      const hash1 = await sha256(form.password);
+      // Step 2: Append salt and hash again
+      const hash2 = await sha256(hash1 + saltkey);
+
+      await login({ username: form.username, password: hash2 });
       await fetchMenu();
       router.push(POST_LOGIN_REDIRECT[tenant] ?? `/${tenant}/dashboard`);
     } catch {
@@ -166,6 +199,9 @@ export default function LoginModule() {
 
           <div className={styles.loginFooter}>
             <p className={styles.loginFooterText}>
+              Don't have an account? <Link href={`/${tenant}/signup`} style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>Sign Up</Link>
+            </p>
+            <p className={styles.loginFooterText} style={{ marginTop: '8px' }}>
               Tenant: <span className={styles.loginTenantTag}>{tenantConfig?.shortLabel ?? tenant?.toUpperCase()}</span>
             </p>
           </div>

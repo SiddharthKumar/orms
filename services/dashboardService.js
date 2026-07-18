@@ -2,6 +2,7 @@
  * dashboardService — Dashboard data APIs.
  */
 import apiClient from '@/core/api/ApiManager';
+import { API_PATHS } from '@/core/api/ApiPaths';
 
 const DashboardService = {
   /**
@@ -10,7 +11,7 @@ const DashboardService = {
    * @returns {Promise<Object>}
    */
   async getStats() {
-    const response = await apiClient.get('/dashboard/stats');
+    const response = await apiClient.get(API_PATHS.DASHBOARD_STATS);
     return response.data;
   },
 
@@ -20,7 +21,7 @@ const DashboardService = {
    * @returns {Promise<Array>}
    */
   async getRecentActivity() {
-    const response = await apiClient.get('/dashboard/activity');
+    const response = await apiClient.get(API_PATHS.DASHBOARD_ACTIVITY);
     return response.data;
   },
 };
